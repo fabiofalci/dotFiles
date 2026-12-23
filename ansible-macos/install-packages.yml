@@ -50,6 +50,7 @@
       - gradle
       - groovy
       - helm
+      - herdr
       - imagemagick
       - jq
       - knqyf263/pet/pet
@@ -59,6 +60,7 @@
       - maven
       - mpv
       - ncdu
+      - neovim
       - nvm
       - openjdk
       #- openjdk@11

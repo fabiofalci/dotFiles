@@ -9,6 +9,7 @@
       - calcurse
       - docker
       - ffmpeg
+      - fzf
       - git-crypt
       - github-cli
       - gnome-keyring

@@ -1,0 +1,42 @@
+---
+# Shared by ansible/user.yml and ansible-macos/install-conf.yml.
+# Only the config and scripts are linked: the rest of ~/.config/herdr is runtime state.
+
+- name: herdr folders, including the ones the popups open in
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - ~/.config/herdr
+    - ~/tmp/empty
+    - ~/tmp/idea_scratches
+
+- name: herdr check existing config
+  stat:
+    path: "~/.config/herdr/{{ item }}"
+  loop:
+    - config.toml
+    - scripts
+  register: herdr_existing
+
+# herdr writes its own config.toml on first run, which would block the link
+- name: herdr back up existing config
+  command:
+    argv:
+      - mv
+      - "{{ item.stat.path }}"
+      - "{{ item.stat.path }}.bak-{{ lookup('pipe', 'date +%Y%m%d%H%M%S') }}"
+  loop: "{{ herdr_existing.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  when: item.stat.exists and not item.stat.islnk
+
+- name: herdr
+  file:
+    src: "{{ dotFilesPath }}/herdr/{{ item }}"
+    dest: "~/.config/herdr/{{ item }}"
+    state: link
+  loop:
+    - config.toml
+    - scripts

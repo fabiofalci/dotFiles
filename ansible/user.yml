@@ -32,4 +32,5 @@
      when: syncthingservice is defined
 
    - include_tasks: base/user-config.yml
+   - include_tasks: tools/herdr.yml
    - include_tasks: tools/pet.yml

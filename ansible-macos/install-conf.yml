@@ -3,6 +3,7 @@
   hosts: localhost
   become: false
   tasks:
-    - include: config/user-config.yml
-    - include: config/user-config-after-install.yml
+    - include_tasks: ../ansible/tools/herdr.yml
+    - include_tasks: config/user-config.yml
+    - include_tasks: config/user-config-after-install.yml
       when: after_install is defined

@@ -9,6 +9,7 @@
       - cyberchef-web
       - drive-bin
       - gotop
+      - herdr-bin
 
 - name: Install user packages ui aur
   when: ui is defined
