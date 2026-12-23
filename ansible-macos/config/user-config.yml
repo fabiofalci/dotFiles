@@ -57,6 +57,7 @@
   file:
     src: "{{ dotFilesPath }}/tmux/tmux.conf"
     dest: ~/.tmux.conf
+    state: link
 
 - name: tmux kube
   git:
@@ -64,8 +65,6 @@
     dest: ~/.tmux/kube-tmux
     update: no
 
-- name: alacritty
-  file:
-    src: "{{ dotFilesPath }}/alacritty/alacritty.yml"
-    dest: ~/.config/alacritty/alacritty.yml
-    state: link
+- include_tasks: ../../ansible/tools/alacritty.yml
+  vars:
+    alacritty_config: alacritty-macos.toml

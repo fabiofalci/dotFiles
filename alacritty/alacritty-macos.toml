@@ -1,0 +1,10 @@
+# macOS only: shared settings live in alacritty.toml, values here override them.
+
+[general]
+import = ["~/.config/dotFiles/alacritty/alacritty.toml"]
+
+[font]
+size = 17.0
+
+[window]
+option_as_alt = "Both"

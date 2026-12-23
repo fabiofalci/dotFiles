@@ -1,0 +1,34 @@
+---
+# Shared by ansible/base/user-config.yml and ansible-macos/config/user-config.yml.
+# alacritty_config is the file in the alacritty folder to link as alacritty.toml.
+
+- name: alacritty folder
+  file:
+    path: ~/.config/alacritty
+    state: directory
+    mode: '0755'
+
+- name: alacritty themes
+  git:
+    repo: 'https://github.com/alacritty/alacritty-theme.git'
+    dest: ~/.config/alacritty/themes
+    update: no
+
+- name: alacritty check existing config
+  stat:
+    path: ~/.config/alacritty/alacritty.toml
+  register: alacritty_existing
+
+- name: alacritty back up existing config
+  command:
+    argv:
+      - mv
+      - "{{ alacritty_existing.stat.path }}"
+      - "{{ alacritty_existing.stat.path }}.bak-{{ lookup('pipe', 'date +%Y%m%d%H%M%S') }}"
+  when: alacritty_existing.stat.exists and not alacritty_existing.stat.islnk
+
+- name: alacritty
+  file:
+    src: "{{ dotFilesPath }}/alacritty/{{ alacritty_config }}"
+    dest: ~/.config/alacritty/alacritty.toml
+    state: link

@@ -19,6 +19,7 @@
       - docker
       - doll
       - font-hack-nerd-font
+      - font-jetbrains-mono-nerd-font
       - firefox
       - google-cloud-sdk
       - jetbrains-toolbox

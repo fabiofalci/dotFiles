@@ -121,17 +121,7 @@
     dest: ~/.tmux.conf
     force: no
 
-- name: alacritty folder
+- include_tasks: ../tools/alacritty.yml
   when: desktop is defined
-  file:
-    path: ~/.config/alacritty
-    state: directory
-    mode: '0755'
-
-- name: alacritty
-  when: desktop is defined
-  file:
-    src: "{{ dotFilesPath }}/alacritty/alacritty.toml"
-    dest: ~/.config/alacritty/alacritty.toml
-    state: link
-
+  vars:
+    alacritty_config: alacritty.toml
