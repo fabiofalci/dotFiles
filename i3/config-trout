@@ -32,7 +32,7 @@ font pango:San Francisco Display 9
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec alacritty -e tmux attach
+bindsym $mod+Return exec alacritty -e herdr
 bindsym $mod+Control+Return exec alacritty --class Alacritty-float --title float
 bindsym $mod+Shift+Return exec alacritty 
 

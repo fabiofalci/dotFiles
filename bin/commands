@@ -122,19 +122,21 @@ change_mac() {
   echo "Your new physical address for interface $net is $mac"
 }
 
-tmux_title() {
-	tmux rename-window $1
-	export svc=$(tmux display-message -p '#W')
+tab_title() {
+	export svc="$1"
+	if [ -n "$HERDR_TAB_ID" ]; then
+		herdr tab rename "$HERDR_TAB_ID" "$1" > /dev/null
+	fi
 }
 
 # changing directory with cdd
-# if folder contains .git then it sets tmux title to the folder name
+# if folder contains .git then it sets the herdr tab title to the folder name
 # and it sets 'svc' environment variable to the same
 cdd() {
     cd "$@" || return
 
     if [[ -d .git ]]
     then
-        tmux_title $(basename $PWD)
+        tab_title "$(basename "$PWD")"
     fi
 }

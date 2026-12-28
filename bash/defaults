@@ -14,7 +14,10 @@ export PATH=~/bin:$PATH:~/go/bin:~/.config/dotFiles/bin:~/.config/dotFiles/priva
 export MAVEN_OPTS="-XX:+TieredCompilation -XX:TieredStopAtLevel=1"
 export FAST_MAVEN="--threads 1.5C"
 
-export svc=$(tmux display-message -p '#W')
+# inside herdr, 'svc' is the label of the current tab
+if [ -n "$HERDR_TAB_ID" ]; then
+	export svc=$(herdr tab get "$HERDR_TAB_ID" 2>/dev/null | jq -r '.result.tab.label // empty' 2>/dev/null)
+fi
 
 alias docker_rm_all='docker rm `docker ps --no-trunc -aq`'
 alias docker_ip='docker inspect --format "{{ .NetworkSettings.IPAddress }}" '
